@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON Auréa Prestige | Product Details</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+        
+    <style>
+        /* Base Styles*/
+        .product-detail-container { padding: 160px 0 100px; }
+        .product-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: start; }
+        .product-gallery { position: sticky; top: 120px; background: #fdfdfd; padding: 40px; border: 1px solid #f2f2f2; }
+        #mainProductImg { width: 100%; height: auto; object-fit: contain; }
+        .product-info-sidebar { padding: 20px 0; }
+        .breadcrumb-nav { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #999; margin-bottom: 25px; }
+        .detail-title { font-family: "Cormorant Garamond", serif; font-size: 46px; margin-bottom: 15px; font-weight: 500; }
+        .detail-price { font-size: 24px; color: #c9a46b; font-weight: 500; margin-bottom: 30px; display: block; }
+        .detail-desc { line-height: 1.8; color: #555; margin-bottom: 40px; font-size: 16px; }
+
+        /* Buttons Config */
+        .config-section { margin-bottom: 35px; }
+        .config-label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; color: #111; }
+        .config-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .opt-btn { border: 1px solid #ddd; background: #fff; padding: 12px 20px; font-family: "DM Sans"; font-size: 13px; cursor: pointer; transition: 0.3s ease; }
+        .opt-btn:hover { border-color: #c9a46b; }
+        .opt-btn.active { border-color: #111; background: #111; color: #fff; }
+
+        /* Actions */
+        .detail-actions { display: flex; gap: 15px; margin-top: 50px; }
+        .btn-buy-now { flex: 1; background: #111; color: #fff; border: 1px solid #111; padding: 20px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn-buy-now:hover { background: #c9a46b; border-color: #c9a46b; }
+        .btn-wish-icon { width: 65px; background: #fff; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .btn-wish-icon.active svg { fill: #e74c3c; stroke: #e74c3c; }
+
+        /* Size Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 2000; }
+        .modal-content { background: white; padding: 50px; max-width: 600px; width: 90%; position: relative; text-align: center; }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 30px; border: none; background: none; cursor: pointer; }
+        .size-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        .size-table th, .size-table td { padding: 15px; border-bottom: 1px solid #eee; font-size: 14px; }
+
+        /* Checkout Drawer */
+        .checkout-drawer { position: fixed; top: 0; right: -100%; width: 450px; height: 100%; background: #fff; box-shadow: -10px 0 30px rgba(0,0,0,0.05); z-index: 3000; transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1); padding: 40px; overflow-y: auto; }
+        .checkout-drawer.open { right: 0; }
+        .drawer-header { border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 30px; }
+        .order-bill { background: #f9f9f9; padding: 25px; margin-bottom: 30px; }
+        .bill-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+        .bill-row.total { font-weight: 600; font-size: 18px; color: #111; border-top: 1px solid #ddd; padding-top: 10px; }
+        .contact-form input { width: 100%; padding: 15px 0; border: none; border-bottom: 1px solid #ddd; margin-bottom: 15px; font-family: "DM Sans"; outline: none; }
+        .contact-form input:focus { border-color: #c9a46b; }
+        .close-drawer { position: absolute; top: 20px; right: 20px; font-size: 30px; border: none; background: none; cursor: pointer; color: #999; }
+
+        /* Wishlist Item Design */
+        .wishlist-item {
+            display: grid;
+            grid-template-columns: 100px 1fr 30px;
+            gap: 20px;
+            padding: 25px 0;
+            border-bottom: 1px solid #f2f2f2;
+            align-items: center;
+        }
+
+        .wish-img-container {
+            background: #f9f9f9;
+            padding: 10px;
+            border: 1px solid #eee;
+        }
+
+        .wish-img-container img {
+            width: 100%;
+            height: auto;
+            mix-blend-mode: multiply;
+        }
+
+        .wishlist-item-info h4 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 20px;
+            font-weight: 500;
+            margin: 0 0 5px 0;
+            color: #111;
+        }
+
+        .wish-price {
+            font-size: 14px;
+            color: #c9a46b;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .view-item-link {
+            display: inline-block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #111;
+            text-decoration: none;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #c9a46b;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .view-item-link:hover {
+            color: #c9a46b;
+            border-bottom-color: #111;
+            letter-spacing: 3px;
+        }
+
+        .remove-wish {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 300;
+            transition: 0.3s;
+        }
+
+        .remove-wish:hover { color: #111; }
+
+        .btn-wish-icon svg {
+            fill: transparent;
+            stroke: #111;
+            stroke-width: 1.2px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-wish-icon.active svg {
+            fill: #e74c3c;
+            stroke: #e74c3c;
+            transform: scale(1.1);
+        }
+
+        .btn-wish-icon:hover svg {
+            stroke: #c9a46b;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Optimisations */
+        @media (max-width: 768px) {
+            .product-detail-container {
+                padding: 100px 0 60px;
+            }
+
+            .product-split {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .product-gallery {
+                position: relative;
+                top: 0;
+                padding: 20px;
+                margin: 0 -15px;
+                border-left: none;
+                border-right: none;
+            }
+
+            .detail-title {
+                font-size: 32px;
+            }
+
+            .detail-actions {
+                flex-direction: column;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                padding: 15px;
+                margin: 0;
+                box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+                z-index: 1000;
+                gap: 10px;
+            }
+
+            .btn-buy-now {
+                order: 1;
+                padding: 16px;
+            }
+
+            .btn-wish-icon {
+                display: none;
+            }
+
+            .opt-btn {
+                padding: 14px 20px;
+                flex: 1; 
+                text-align: center;
+                min-width: 100px;
+            }
+
+            .checkout-drawer {
+                width: 100%;
+            }
+
+
+            body {
+                padding-bottom: 120px; 
+            }
+        }
+
+        .modal-content {
+            width: 95%;
+            padding: 30px 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="product-detail-container">
+        <div class="container">
+            <div class="product-split">
+                <div class="product-gallery">
+                    <img id="mainProductImg" src="" alt="Jewelry Piece">
+                </div>
+
+                <div class="product-info-sidebar">
+                    <nav class="breadcrumb-nav">Collections / Men's Collection</nav>
+                    <h1 id="pTitle" class="detail-title">Loading...</h1>
+                    <span id="pPrice" class="detail-price">...</span>
+                    <p id="pDesc" class="detail-desc">...</p>
+
+                    <div class="config-section">
+                        <span class="config-label">Material</span>
+                        <div id="materialGroup" class="config-options">
+                            <button class="opt-btn active">22k Yellow Gold</button>
+                            <button class="opt-btn">18k White Gold</button>
+                            <button class="opt-btn">Rose Gold</button>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <span id="sizeLabel" class="config-label" style="margin-bottom: 0;">Size</span>
+                            <button id="openSizeGuide" style="background:none; border:none; color:#c9a46b; font-size:11px; text-transform:uppercase; letter-spacing:1px; cursor:pointer; text-decoration:underline;">View Size Guide</button>
+                        </div>
+                        <div class="config-options" id="pSizes"></div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="btn-buy-now">Request Private Consultation</button>
+                        <button class="btn-wish-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.78-8.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="sizeModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2 class="detail-title" style="font-size: 32px; margin-bottom: 20px;">Ring Size Guide</h2>
+            <table class="size-table">
+                <thead><tr><th>UK Size</th><th>Diameter (mm)</th><th>Circumference (mm)</th></tr></thead>
+                <tbody>
+                    <tr><td>P</td><td>17.9</td><td>56.3</td></tr>
+                    <tr><td>R</td><td>18.7</td><td>58.9</td></tr>
+                    <tr><td>T</td><td>19.5</td><td>61.4</td></tr>
+                    <tr><td>V</td><td>20.3</td><td>64.0</td></tr>
+                    <tr><td>X</td><td>21.1</td><td>66.6</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="checkoutDrawer" class="checkout-drawer">
+        <button id="closeDrawer" class="close-drawer">&times;</button>
+        <div class="drawer-header">
+            <h2 class="detail-title" style="font-size: 28px;">Your Selection</h2>
+            <p id="drawerSummary" class="breadcrumb-nav">...</p>
+        </div>
+        <div class="order-bill">
+            <div class="bill-row"><span>Subtotal</span><span id="billSubtotal">...</span></div>
+            <div class="bill-row"><span>Shipping</span><span>Complimentary</span></div>
+            <div class="bill-row total"><span>Total</span><span id="billTotal">...</span></div>
+        </div>
+        <form id="purchaseForm" class="contact-form" >
+            <div id="formFields">
+                <h3 class="config-label">Contact Details</h3>
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                
+                <input type="hidden" name="product" id="formProduct">
+                <input type="hidden" name="price" id="formPrice">
+                <input type="hidden" name="selection" id="formSelection">
+                
+                <input type="text" name="address" placeholder="Address Line 1" required>
+                
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" name="city" placeholder="City" required style="flex: 2;">
+                    <input type="text" name="postcode" placeholder="Postal Code" required style="flex: 1;">
+                </div>
+            </div>
+            <button type="submit" class="btn-buy-now" style="margin-top: 30px; width: 100%;">
+        Complete Acquisition
+    </button>
+    </div>
+    
+    <div id="successMessage" style="display: none; text-align: center; padding: 40px 0;">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#c9a46b" stroke-width="1" style="margin-bottom: 20px;">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <h2 class="detail-title" style="font-size: 24px;">Request Received</h2>
+        <p class="detail-desc" style="font-size: 14px;">Our concierge is reviewing your selection. You will receive a personal correspondence within 24 hours.</p>
+        <button type="button" onclick="location.reload()" class="opt-btn" style="margin-top: 20px;">Return to Gallery</button>
+    </div>
+</form>
+
+<button id="openWishlist" class="opt-btn" style="position: fixed; top: 20px; right: 20px; z-index: 1000; border-radius: 50px; padding: 10px 20px; display: flex; align-items: center; gap: 8px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.78-8.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>Wishlist</span>
+</button>
+
+<div id="wishlistDrawer" class="checkout-drawer" style="background: #fdfdfd;">
+    <button id="closeWishlist" class="close-drawer">&times;</button>
+    <div class="drawer-header">
+        <h2 class="detail-title" style="font-size: 28px;">Your Favorites</h2>
+        <p class="breadcrumb-nav">Saved for later</p>
+    </div>
+    
+    <div id="wishlistItemsContainer">
+        </div>
+
+    <div id="emptyWishlistMsg" style="text-align: center; padding-top: 50px; display: none;">
+        <p class="detail-desc">Your wishlist is currently empty.</p>
+    </div>
+</div>
+
+<script>
+const products = {
+    "forge-band": { name: "The Forge Band", basePrice: 1950, img: "images/mens-ring-01.png", desc: "A wide, 8mm band with a raw, industrial hammered texture.", sizes: ["R", "T", "V", "X"] },
+    "spartan-signet": { name: "Spartan Signet", basePrice: 2200, img: "images/mens-ring-02.png", desc: "A bold, square-faced signet ring featuring a brushed sunray engraving.", sizes: ["S", "U", "W"] },
+    "curb-link-commander": { name: "Curb Link Commander", basePrice: 4100, img: "images/mens-ring-03.png", desc: "A substantial, hand-soldered curb chain bracelet.", sizes: ["7.5 inch", "8.5 inch"] },
+    "nomad-pendant": { name: "The Nomad Pendant", basePrice: 1600, img: "images/mens-ring-04.png", desc: "A thick gold disc featuring an oxidized compass rose.", sizes: ["20\" Chain", "24\" Chain"] },
+    "titan-cuff": { name: "Titan Cuff", basePrice: 3400, img: "images/mens-ring-05.png", desc: "A solid 4mm square-wire cuff with hand-chiseled ends.", sizes: ["M", "L", "XL"] },
+    "roman-pillar-ring": { name: "Roman Pillar Ring", basePrice: 1750, img: "images/mens-ring-06.png", desc: "Deep vertical grooves inspired by classical columns.", sizes: ["R", "T", "V"] },
+    "the-obsidian-inlay": { name: "The Obsidian Inlay", basePrice: 2600, img: "images/mens-ring-07.png", desc: "A sleek band featuring a sliver of volcanic glass.", sizes: ["P", "R", "T"] },
+    "monolith-studs": { name: "Monolith Studs", basePrice: 850, img: "images/mens-ring-08.png", desc: "Brutalist-inspired pyramid studs with a textured surface.", sizes: ["One Size"] },
+    "aeon-box-chain": { name: "Aeon Box Chain", basePrice: 3800, img: "images/mens-ring-09.png", desc: "A rugged, heavy box-link necklace designed for durability.", sizes: ["22 inch", "26 inch"] },
+    "the-architect-band": { name: "The Architect Band", basePrice: 1800, img: "images/mens-ring-10.png", desc: "A geometric, hexagonal band that plays with light and shadow.", sizes: ["R", "S", "T", "U"] },
+    "atlas-lapel-pin": { name: "Atlas Lapel Pin", basePrice: 750, img: "images/mens-ring-11.png", desc: "A small, intricately detailed globe sculpted in solid gold.", sizes: ["One Size"] },
+    "centurion-bracelet": { name: "Centurion Bracelet", basePrice: 4500, img: "images/mens-ring-12.png", desc: "A flat-link bracelet inspired by ancient Roman Armor.", sizes: ["8 inch", "9 inch"] },
+    "the-deep-sea-anchor": { name: "The Deep-Sea Anchor", basePrice: 2100, img: "images/mens-ring-13.png", desc: "A stylized, heavy anchor pendant hanging from a gold cable chain.", sizes: ["24 inch"] },
+    "baron-edge-ring": { name: "Baron Edge Ring", basePrice: 1650, img: "images/mens-ring-14.png", desc: "A knife-edge band design that is bold yet comfortable.", sizes: ["S", "T", "V"] },
+    "the-heritage-bolo": { name: "The Heritage Bolo", basePrice: 2900, img: "images/mens-ring-15.png", desc: "A luxury take on a classic, featuring a gold slider.", sizes: ["Adjustable"] },
+
+    "aurora-diamond-ring": {
+        name: "Aurora Diamond Ring",
+        basePrice: 2950,
+        img: "images/bridal-ring-01.png",
+        desc: "A delicate engagement ring featuring a brilliant diamond set in hand-polished 22-karat gold.",
+        sizes: ["L", "M", "N", "P"]
+    },
+    "heritage-gold-band": {
+        name: "Heritage Gold Band",
+        basePrice: 1950,
+        img: "images/bridal-ring-02.jpg",
+        desc: "A timeless handcrafted wedding band made from 22-karat gold, designed to last generations.",
+        sizes: ["M", "O", "Q", "S"]
+    },
+    "celeste-bridal-necklace": {
+        name: "Celeste Bridal Necklace",
+        basePrice: 4850,
+        img: "images/bridal-ring-03.jpg",
+        desc: "A graceful bridal necklace that reflects light beautifully, designed to complement elegant wedding dresses.",
+        sizes: ["16 inch", "18 inch"]
+    },
+    "aurora-diamond-alt": {
+        name: "Aurora Diamond Ring (Alt)",
+        basePrice: 2950,
+        img: "images/bridal-ring-04.jpg",
+        desc: "A delicate engagement ring featuring a brilliant diamond set in radiant 22-karat gold.",
+        sizes: ["L", "N", "P"]
+    },
+    "golden-promise-band": {
+        name: "Golden Promise Band",
+        basePrice: 1450,
+        img: "images/bridal-ring-05.jpg",
+        desc: "A minimalist wedding band crafted from pure gold, symbolizing eternal commitment.",
+        sizes: ["K", "M", "O", "Q"]
+    },
+    "seraphina-necklace": {
+        name: "Seraphina Necklace",
+        basePrice: 3200,
+        img: "images/bridal-ring-06.jpg",
+        desc: "A graceful bridal necklace that enhances the neckline with shimmering gold.",
+        sizes: ["18 inch"]
+    },
+    "lumiere-ring": {
+        name: "Lumière Ring",
+        basePrice: 2800,
+        img: "images/bridal-ring-07.jpg",
+        desc: "A radiant gold engagement ring inspired by the warm glow of candlelight.",
+        sizes: ["L", "N", "P"]
+    },
+    "celestial-band": {
+        name: "Celestial Band",
+        basePrice: 1600,
+        img: "images/bridal-ring-08.jpg",
+        desc: "A refined wedding band with a softly polished gold finish for timeless appeal.",
+        sizes: ["M", "O", "Q"]
+    },
+    "aurora-bridal-ring": {
+        name: "Aurora Bridal Ring",
+        basePrice: 3400,
+        img: "images/bridal-ring-09.jpg",
+        desc: "Inspired by flowing light, this ring reflects pure elegance and romance.",
+        sizes: ["L", "N", "P"]
+    },
+    "eternite-band": {
+        name: "Eternité Band",
+        basePrice: 1950,
+        img: "images/bridal-ring-10.jpg",
+        desc: "A timeless gold band symbolizing lifelong devotion and craftsmanship.",
+        sizes: ["N", "P", "R"]
+    },
+    "seraphine-ring": {
+        name: "Seraphine Ring",
+        basePrice: 3150,
+        img: "images/bridal-ring-11.jpg",
+        desc: "Elegant and delicate, designed for unforgettable proposals and moments.",
+        sizes: ["L", "M", "N"]
+    },
+    "golden-promise-ring": {
+        name: "Golden Promise Ring",
+        basePrice: 2200,
+        img: "images/bridal-ring-12.jpg",
+        desc: "A symbol of commitment crafted with refined ancient goldsmith techniques.",
+        sizes: ["M", "P", "S"]
+    },
+    "aurielle-ring": {
+        name: "Aurielle Ring",
+        basePrice: 2750,
+        img: "images/bridal-ring-13.jpg",
+        desc: "An elegant gold design inspired by centuries of timeless bridal tradition.",
+        sizes: ["L", "N", "P"]
+    },
+    "belle-etoile-ring": {
+        name: "Belle Étoile Ring",
+        basePrice: 3600,
+        img: "images/bridal-ring-14.jpg",
+        desc: "A sparkling piece capturing the celestial beauty of starlight in gold.",
+        sizes: ["M", "O", "Q"]
+    },
+    "harmony-band": {
+        name: "Harmony Band",
+        basePrice: 1450,
+        img: "images/bridal-ring-15.jpg",
+        desc: "A simple and elegant band designed for the harmony of everyday love.",
+        sizes: ["K", "M", "P"]
+    },
+    "aurora-halo-ring": {
+        name: "Aurora Halo Ring",
+        basePrice: 3850,
+        img: "images/bridal-ring-16.jpg",
+        desc: "A halo-inspired ring radiating unparalleled elegance and brilliance.",
+        sizes: ["L", "N", "P"]
+    },
+    "celeste-ring": {
+        name: "Celeste Ring",
+        basePrice: 2900,
+        img: "images/bridal-ring-17.jpg",
+        desc: "A graceful design inspired by celestial beauty and infinite horizons.",
+        sizes: ["M", "N", "P"]
+    },
+    "serenity-band": {
+        name: "Serenity Band",
+        basePrice: 1650,
+        img: "images/bridal-ring-18.jpg",
+        desc: "A smooth gold band crafted for timeless elegance and lasting comfort.",
+        sizes: ["L", "O", "R"]
+    },
+    "golden-bloom-ring": {
+        name: "Golden Bloom Ring",
+        basePrice: 2700,
+        img: "images/bridal-ring-19.jpg",
+        desc: "A floral-inspired design representing blossoming love and new beginnings.",
+        sizes: ["L", "M", "N"]
+    },
+    "promise-halo-ring": {
+        name: "Promise Halo Ring",
+        basePrice: 3750,
+        img: "images/bridal-ring-20.jpg",
+        desc: "A brilliant halo ring designed for the most unforgettable moments in life.",
+        sizes: ["M", "P", "S"]
+    },
+    "aurora-petite-ring": {
+        name: "Aurora Petite Ring",
+        basePrice: 2400,
+        img: "images/bridal-ring-21.jpg",
+        desc: "A delicate and slim ring perfect for refined, understated bridal elegance.",
+        sizes: ["J", "L", "N"]
+    },
+    "golden-grace-band": {
+        name: "Golden Grace Band",
+        basePrice: 1500,
+        img: "images/bridal-ring-22.jpg",
+        desc: "A graceful gold band symbolizing eternal love and refined taste.",
+        sizes: ["M", "P", "R"]
+    },
+    "aurielle-halo-ring": {
+        name: "Aurielle Halo Ring",
+        basePrice: 3900,
+        img: "images/bridal-ring-23.jpg",
+        desc: "A sophisticated halo design reflecting the heights of refined luxury.",
+        sizes: ["L", "N", "P"]
+    },
+    "lumiere-gold-band": {
+        name: "Lumière Gold Band",
+        basePrice: 1700,
+        img: "images/bridal-ring-24.jpg",
+        desc: "A classic wedding band crafted for timeless beauty and enduring strength.",
+        sizes: ["N", "Q", "T"]
+    },
+
+    "the-essential-hoop": {
+        name: "The Essential Hoop",
+        basePrice: 650,
+        img: "images/everyday-ring-01.png",
+        desc: "Perfectly weighted 15mm hoops in polished 22-karat gold for a timeless silhouette.",
+        sizes: ["15mm"]
+    },
+    "petite-grain-studs": {
+        name: "Petite Grain Studs",
+        basePrice: 350,
+        img: "images/everyday-ring-02.png",
+        desc: "Minimalist gold spheres inspired by grains of sand, finished with a soft satin glow.",
+        sizes: ["One Size"]
+    },
+    "the-horizon-band": {
+        name: "The Horizon Band",
+        basePrice: 780,
+        img: "images/everyday-ring-03.png",
+        desc: "A slim, 2mm square-edged band designed for stacking or wearing alone.",
+        sizes: ["L", "M", "N", "P"]
+    },
+    "morning-star-pendant": {
+        name: "Morning Star Pendant",
+        basePrice: 850,
+        img: "images/everyday-ring-04.png",
+        desc: "A delicate 10mm gold disc on a fine cable chain, catching the light with every move.",
+        sizes: ["16 inch", "18 inch"]
+    },
+    "soft-silk-bracelet": {
+        name: "Soft Silk Bracelet",
+        basePrice: 1100,
+        img: "images/everyday-ring-05.png",
+        desc: "A feather-light snake chain that moves like liquid gold against the wrist.",
+        sizes: ["6.5 inch", "7.5 inch"]
+    },
+    "the-unity-knot-ring": {
+        name: "The Unity Knot Ring",
+        basePrice: 820,
+        img: "images/everyday-ring-06.png",
+        desc: "Two delicate gold wires intertwined to symbolize strength and daily connection.",
+        sizes: ["M", "N", "O"]
+    },
+    "baroque-pearl-drops": {
+        name: "Baroque Pearl Drops",
+        basePrice: 1250,
+        img: "images/everyday-ring-07.png",
+        desc: "Lustrous freshwater pearls suspended from simple, elegant 22k gold wires.",
+        sizes: ["One Size"]
+    },
+    "the-ripple-band": {
+        name: "The Ripple Band",
+        basePrice: 920,
+        img: "images/everyday-ring-08.png",
+        desc: "A textured band featuring a subtle wave pattern, inspired by the Mediterranean tide.",
+        sizes: ["L", "N", "Q"]
+    },
+    "latitude-bar-necklace": {
+        name: "Latitude Bar Necklace",
+        basePrice: 980,
+        img: "images/everyday-ring-09.png",
+        desc: "A sleek, horizontal gold bar suspended on an adjustable fine gold chain.",
+        sizes: ["16-18 inch"]
+    },
+    "tapered-gold-sleeper": {
+        name: "Tapered Gold Sleeper",
+        basePrice: 450,
+        img: "images/everyday-ring-10.png",
+        desc: "Extremely comfortable, hinged hoops designed to be worn effortlessly from day to night.",
+        sizes: ["10mm", "12mm"]
+    },
+    "the-everyday-signet": {
+        name: "The Everyday Signet",
+        basePrice: 1300,
+        img: "images/everyday-ring-11.png",
+        desc: "A smaller, daintier take on our classic signet, perfect for the pinky finger or a minimalist look.",
+        sizes: ["G", "H", "I", "J"]
+    },
+    "gilded-link-ring": {
+        name: "Gilded Link Ring",
+        basePrice: 750,
+        img: "images/everyday-ring-12.png",
+        desc: "Three micro-links of gold fused together to create a flexible, tactile everyday ring.",
+        sizes: ["L", "M", "N"]
+    },
+
+    "solaris-flare-ring": {
+        name: "Solaris Flare Ring",
+        basePrice: 2800,
+        img: "images/statement-ring-01.png",
+        desc: "An explosive, radiating design mimicking a sunburst in 22k gold. A true masterpiece of sculptural jewelry.",
+        sizes: ["L", "M", "P"]
+    },
+    "molten-lava-cuff": {
+        name: "Molten Lava Cuff",
+        basePrice: 5200,
+        img: "images/statement-ring-02.png",
+        desc: "A wide, fluid bracelet that looks like liquid gold frozen in time. Hand-formed to fit the wrist perfectly.",
+        sizes: ["Small", "Medium", "Large"]
+    },
+    "the-orbit-hoops": {
+        name: "The Orbit Hoops",
+        basePrice: 1900,
+        img: "images/statement-ring-03.png",
+        desc: "Giant, multi-layered concentric circles that dance with movement. Lightweight despite their bold appearance.",
+        sizes: ["One Size"]
+    },
+    "cascade-petal-necklace": {
+        name: "Cascade Petal Necklace",
+        basePrice: 8400,
+        img: "images/statement-ring-04.png",
+        desc: "Overlapping gold scales that drape like a metallic fabric. A high-fashion piece for significant occasions.",
+        sizes: ["Adjustable"]
+    },
+    "abstract-fractal-ring": {
+        name: "Abstract Fractal Ring",
+        basePrice: 2150,
+        img: "images/statement-ring-05.png",
+        desc: "A geometric maze of sharp angles and hidden reflections, inspired by mathematical beauty.",
+        sizes: ["M", "N", "O"]
+    },
+    "serpents-embrace": {
+        name: "Serpent’s Embrace",
+        basePrice: 2600,
+        img: "images/statement-ring-06.png",
+        desc: "A sculptural snake ring that coils three times around the finger. Features hand-engraved scale textures.",
+        sizes: ["K", "L", "M", "N"]
+    },
+    "the-nebula-pendant": {
+        name: "The Nebula Pendant",
+        basePrice: 3100,
+        img: "images/statement-ring-07.png",
+        desc: "A massive, hollow-form sphere with intricate hand-carved cutouts, creating a play of light and shadow.",
+        sizes: ["24 inch chain"]
+    },
+    "titans-link-bracelet": {
+        name: "Titan’s Link Bracelet",
+        basePrice: 4300,
+        img: "images/statement-ring-08.png",
+        desc: "Oversized, chunky links with a distressed, ancient-earth finish. Solid 22-karat gold construction.",
+        sizes: ["7 inch", "8 inch"]
+    },
+    "the-origami-band": {
+        name: "The Origami Band",
+        basePrice: 1700,
+        img: "images/statement-ring-09.png",
+        desc: "Gold folded into sharp, paper-like creases using traditional Japanese metal-working techniques.",
+        sizes: ["M", "N", "O"]
+    },
+    "leaf-ear-climbers": {
+        name: "Leaf Ear Climbers",
+        basePrice: 1450,
+        img: "images/statement-ring-10.png",
+        desc: "Sculptural vines that follow the natural curve of the earlobe for a dramatic, botanical look.",
+        sizes: ["Pair"]
+    },
+    "meteorite-signet": {
+        name: "Meteorite Signet",
+        basePrice: 2400,
+        img: "images/statement-ring-11.png",
+        desc: "A cratered surface created by splashing molten gold onto cold steel, making every ring unique.",
+        sizes: ["P", "Q", "R", "S"]
+    },
+    "eclipse-torque": {
+        name: "Eclipse Torque",
+        basePrice: 7800,
+        img: "images/statement-ring-12.png",
+        desc: "A rigid neckpiece featuring two large gold spheres that meet at the centre in a bold celestial alignment.",
+        sizes: ["One Size"]
+    },
+    "the-hive-ring": {
+        name: "The Hive Ring",
+        basePrice: 2200,
+        img: "images/statement-ring-13.png",
+        desc: "A complex honeycomb structure with a high-polished mirror interior that reflects light from within.",
+        sizes: ["L", "M", "N"]
+    },
+    "aeolian-drop-earrings": {
+        name: "Aeolian Drop Earrings",
+        basePrice: 1100,
+        img: "images/statement-ring-14.png",
+        desc: "Long, thin gold needles that sway like wind-chimes. Elegant movement for evening wear.",
+        sizes: ["Pair"]
+    },
+    "the-guardian-cuff": {
+        name: "The Guardian Cuff",
+        basePrice: 5900,
+        img: "images/statement-ring-15.png",
+        desc: "An architectural piece inspired by brutalist cathedral gates. Bold, protective, and empowering.",
+        sizes: ["Medium"]
+    },
+    "tidal-wave-ring": {
+        name: "Tidal Wave Ring",
+        basePrice: 3200,
+        img: "images/statement-ring-16.png",
+        desc: "A massive wrap-around ring with foaming textures achieved through a blend of white and yellow 22k gold.",
+        sizes: ["O", "P", "Q"]
+    },
+    "constellation-brooch": {
+        name: "Constellation Brooch",
+        basePrice: 1300,
+        img: "images/statement-ring-17.png",
+        desc: "22k gold pins connected by invisible wires to look like stars floating on your lapel.",
+        sizes: ["One Size"]
+    },
+    "the-zenith-collar": {
+        name: "The Zenith Collar",
+        basePrice: 9500,
+        img: "images/statement-ring-18.png",
+        desc: "A sharp, V-shaped collar that sits perfectly on the collarbone. The ultimate investment piece.",
+        sizes: ["Adjustable"]
+    },
+
+    "the-sovereign-band": {
+        name: "The Sovereign Band",
+        basePrice: 1850,
+        img: "images/heritage-ring-01.png",
+        desc: "A heavy, hand-hammered 22-karat gold band inspired by ancient royal seals. Each mark on the gold is unique to the artisan who forged it.",
+        sizes: ["P", "Q", "R", "S", "T"]
+    },
+    "byzantine-filigree-ring": {
+        name: "Byzantine Filigree Ring",
+        basePrice: 2400,
+        img: "images/heritage-ring-02.png",
+        desc: "Intricate gold wirework mimicking the architectural patterns of the East. A delicate yet structural statement piece.",
+        sizes: ["L", "M", "N", "O"]
+    },
+    "antiquity-rope-chain": {
+        name: "Antiquity Rope Chain",
+        basePrice: 3200,
+        img: "images/heritage-ring-03.png",
+        desc: "A thick, manually twisted rope chain with a signature toggle clasp. Designed to be passed down through generations.",
+        sizes: ["18 inch", "20 inch"]
+    },
+    "the-archive-medallion": {
+        name: "The Archive Medallion",
+        basePrice: 1450,
+        img: "images/heritage-ring-04.png",
+        desc: "A solid gold pendant featuring a hand-engraved MAISON Auréa Prestige crest. A piece that carries the weight of history.",
+        sizes: ["One Size"]
+    },
+    "etruscan-granulation-studs": {
+        name: "Etruscan Granulation Studs",
+        basePrice: 950,
+        img: "images/heritage-ring-05.png",
+        desc: "Tiny gold spheres applied by hand to a polished gold base using ancient Etruscan techniques.",
+        sizes: ["Pair"]
+    },
+    "legacy-aureate-cuff": {
+        name: "Legacy Aureate Cuff",
+        basePrice: 4800,
+        img: "images/heritage-ring-06.png",
+        desc: "A wide, brushed-gold cuff reflecting the light of the Mediterranean sun. Bold, timeless, and regal.",
+        sizes: ["Small", "Medium"]
+    },
+    "the-heirloom-signet": {
+        name: "The Heirloom Signet",
+        basePrice: 2100,
+        img: "images/heritage-ring-07.png",
+        desc: "A timeless signet ring with a raw, unpolished finish for a vintage feel. Ideal for custom engraving.",
+        sizes: ["M", "O", "Q", "S"]
+    },
+    "nomad-hoop-earrings": {
+        name: "Nomad Hoop Earrings",
+        basePrice: 1200,
+        img: "images/heritage-ring-08.png",
+        desc: "Large, tapered hoops handcrafted using the ancient lost-wax casting method for an organic, textured finish.",
+        sizes: ["Pair"]
+    },
+    "silk-road-link-bracelet": {
+        name: "Silk Road Link Bracelet",
+        basePrice: 3600,
+        img: "images/heritage-ring-09.png",
+        desc: "Each link is individually cast and polished to a soft, silk-like lustre, inspired by the ancient trade routes.",
+        sizes: ["7.5 inch"]
+    },
+    "the-relic-solitaire": {
+        name: "The Relic Solitaire",
+        basePrice: 5500,
+        img: "images/heritage-ring-10.png",
+        desc: "A rough-cut ethically sourced diamond set in a primitive gold claw. A raw celebration of nature and gold.",
+        sizes: ["L", "M", "N"]
+    },
+    "gilded-vine-choker": {
+        name: "Gilded Vine Choker",
+        basePrice: 6200,
+        img: "images/heritage-ring-11.png",
+        desc: "Delicate gold leaves hand-carved to wrap perfectly around the neck. A botanical tribute to classic antiquity.",
+        sizes: ["Adjustable"]
+    },
+    "artisan-torque-ring": {
+        name: "Artisan Torque Ring",
+        basePrice: 1650,
+        img: "images/heritage-ring-12.png",
+        desc: "An open-ended ring featuring two hand-carved lion heads at the tips, symbolizing strength and heritage.",
+        sizes: ["Adjustable"]
+    },
+
+    "the-1-50-imperial-band": {
+        name: "The 1/50 Imperial Band",
+        basePrice: 3100,
+        img: "images/limited-ring-01.png",
+        desc: "A strictly limited edition of 50. Features a deeply recessed laurel pattern in high-density 22k gold, symbolizing victory and status.",
+        sizes: ["P", "Q", "R"]
+    },
+    "celestial-axis-torque": {
+        name: "Celestial Axis Torque",
+        basePrice: 12500,
+        img: "images/limited-ring-02.png",
+        desc: "A sculptural neckpiece featuring a raw-cut moonstone set in a gravity-defying gold cradle. One of only five ever produced.",
+        sizes: ["One Size"]
+    },
+    "foundry-reserve-cuff": {
+        name: "Foundry Reserve Cuff",
+        basePrice: 6800,
+        img: "images/limited-ring-03.png",
+        desc: "Cast from the very first mold in the MAISON Auréa Prestige archive. Individually numbered 1 through 10 on the inner band.",
+        sizes: ["Medium"]
+    },
+    "the-solstice-medallion": {
+        name: "The Solstice Medallion",
+        basePrice: 4200,
+        img: "images/limited-ring-04.png",
+        desc: "A commemorative piece featuring an intricate astronomical calendar hand-carved over 40 hours of master craftsmanship.",
+        sizes: ["22 inch chain"]
+    },
+    "ancient-sands-signet": {
+        name: "Ancient Sands Signet",
+        basePrice: 2950,
+        img: "images/limited-ring-05.png",
+        desc: "A heavy signet ring with an authentic texture cast directly from Egyptian desert artifacts. Limited to 25 pieces.",
+        sizes: ["S", "T", "U"]
+    },
+    "the-gilded-relic-ring": {
+        name: "The Gilded Relic Ring",
+        basePrice: 3400,
+        img: "images/limited-ring-06.png",
+        desc: "A unique design where 22k gold is fused with ancient volcanic rock. Each piece in this limited run is physically unique.",
+        sizes: ["N", "O", "P"]
+    },
+    "sovereign-link-chain": {
+        name: "Sovereign Link Chain",
+        basePrice: 5900,
+        img: "images/limited-ring-07.png",
+        desc: "A substantial link chain where every single link is stamped with the Master Goldsmith’s personal seal. Edition of 20.",
+        sizes: ["20 inch"]
+    },
+    "the-primordial-hoops": {
+        name: "The Primordial Hoops",
+        basePrice: 2200,
+        img: "images/limited-ring-08.png",
+        desc: "Hand-poured gold shapes that vary slightly between each pair. This edition celebrates the organic fluid nature of molten gold.",
+        sizes: ["Pair"]
+    },
+    "dynasty-dragon-wrap": {
+        name: "Dynasty Dragon Wrap",
+        basePrice: 7200,
+        img: "images/limited-ring-09.png",
+        desc: "A complex, three-dimensional dragon ring with eyes made of rare raw emeralds. Only 12 will ever be crafted.",
+        sizes: ["Q", "R"]
+    },
+    "the-zenith-crown-ring": {
+        name: "The Zenith Crown Ring",
+        basePrice: 4800,
+        img: "images/limited-ring-10.png",
+        desc: "A regal, pointed ring design inspired by ancient coronation regalia. Features a matte, sandblasted gold finish.",
+        sizes: ["M", "N", "O"]
+    }
+};
+
+const urlParams = new URLSearchParams(window.location.search);
+const itemKey = urlParams.get('item') || 'forge-band';
+const product = products[itemKey];
+
+if (product) {
+    document.getElementById('pTitle').innerText = product.name;
+    document.getElementById('pDesc').innerText = product.desc;
+    document.getElementById('mainProductImg').src = product.img;
+
+    const sizeBox = document.getElementById('pSizes');
+    product.sizes.forEach((size, index) => {
+        const btn = document.createElement('button');
+        btn.className = `opt-btn size-btn ${index === 0 ? 'active' : ''}`;
+        btn.innerText = size;
+        btn.onclick = () => {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updatePrice();
+        };
+        sizeBox.appendChild(btn);
+    });
+
+    document.querySelectorAll('#materialGroup .opt-btn').forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll('#materialGroup .opt-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updatePrice();
+        };
+    });
+    updatePrice();
+}
+
+function updatePrice() {
+    if(!product) return;
+    let price = product.basePrice;
+    const mat = document.querySelector('#materialGroup .opt-btn.active').innerText;
+    if (mat.includes("18k")) price -= 200;
+    if (mat.includes("Rose")) price -= 150;
+
+    const sizes = Array.from(document.querySelectorAll('.size-btn'));
+    const activeIdx = sizes.indexOf(document.querySelector('.size-btn.active'));
+    if (activeIdx >= sizes.length - 2 && sizes.length > 1) price += 150;
+
+    document.getElementById('pPrice').innerText = "£" + price.toLocaleString();
+}
+
+const sizeModal = document.getElementById('sizeModal');
+const checkoutDrawer = document.getElementById('checkoutDrawer');
+const wishlistDrawer = document.getElementById('wishlistDrawer');
+
+document.getElementById('openSizeGuide').onclick = () => sizeModal.style.display = 'flex';
+document.querySelector('.close-modal').onclick = () => sizeModal.style.display = 'none';
+
+document.querySelector('.btn-buy-now').onclick = () => {
+    document.getElementById('drawerSummary').innerText = `${document.querySelector('#materialGroup .opt-btn.active').innerText} • Size ${document.querySelector('.size-btn.active').innerText}`;
+    document.getElementById('billSubtotal').innerText = document.getElementById('pPrice').innerText;
+    document.getElementById('billTotal').innerText = document.getElementById('pPrice').innerText;
+    checkoutDrawer.classList.add('open');
+};
+
+document.getElementById('closeDrawer').onclick = () => checkoutDrawer.classList.remove('open');
+document.getElementById('closeWishlist').onclick = () => wishlistDrawer.classList.remove('open');
+
+const wishBtn = document.querySelector('.btn-wish-icon');
+const wishlistContainer = document.getElementById('wishlistItemsContainer');
+
+if (localStorage.getItem(`liked_${itemKey}`)) wishBtn.classList.add('active');
+
+wishBtn.onclick = () => {
+    wishBtn.classList.toggle('active');
+    wishBtn.classList.contains('active') 
+        ? localStorage.setItem(`liked_${itemKey}`, true) 
+        : localStorage.removeItem(`liked_${itemKey}`);
+};
+
+document.getElementById('openWishlist').onclick = () => {
+    renderWishlist();
+    wishlistDrawer.classList.add('open');
+};
+
+function renderWishlist() {
+    wishlistContainer.innerHTML = '';
+    let hasItems = false;
+
+    Object.keys(localStorage).forEach(key => {
+        if (key.startsWith('liked_')) {
+            const currentId = key.replace('liked_', '');
+            const p = products[currentId];
+            if (p) {
+                hasItems = true;
+                wishlistContainer.innerHTML += `
+                    <div class="wishlist-item">
+                        <div class="wish-img-container"><img src="${p.img}"></div>
+                        <div class="wishlist-item-info">
+                            <h4>${p.name}</h4>
+                            <span class="wish-price">£${p.basePrice.toLocaleString()}</span>
+                            <a href="product-detail.html?item=${currentId}" class="view-item-link">View Piece</a>
+                        </div>
+                        <button class="remove-wish" onclick="removeFromWishlist('${currentId}')">&times;</button>
+                    </div>`;
+            }
+        }
+    });
+    document.getElementById('emptyWishlistMsg').style.display = hasItems ? 'none' : 'block';
+}
+
+window.removeFromWishlist = function(id) {
+    localStorage.removeItem(`liked_${id}`);
+    if (itemKey === id) wishBtn.classList.remove('active');
+    renderWishlist();
+};
+
+document.getElementById('purchaseForm').onsubmit = (e) => {
+    e.preventDefault();
+    document.getElementById('formFields').style.display = 'none';
+    document.getElementById('successMessage').style.display = 'block';
+};
+
+</script>
+
+</body>
+</html>
+

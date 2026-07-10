@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment - MAISON Auréa Prestige</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header scrolled" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="MAISON Auréa Prestige">
+                </a>
+
+                <a href="index.html" class="logo">MAISON <span>Auréa Prestige</span></a>
+
+                <nav class="nav-main">
+                    <a href="index.html#collections">Collections</a>
+                    <a href="index.html#story">Our Story</a>
+                    <a href="index.html#craftsmanship">Craftsmanship</a>
+                    <a href="index.html#contact">Visit Us</a>
+                    <a href="booking.html" class="nav-cta">Book Appointment</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html#collections">Collections</a></li>
+            <li><a href="index.html#story">Our Story</a></li>
+            <li><a href="index.html#craftsmanship">Craftsmanship</a></li>
+            <li><a href="index.html#contact">Visit Us</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+            <a href="booking.html" class="btn-primary">Book Appointment</a>
+        </div>
+    </nav>
+
+    <section class="collections-page-hero">
+        <div class="container container--narrow">
+            <p class="text-label">Private Consultation</p>
+            <h1 class="heading-display">Reserve Your Moment</h1>
+            <p class="text-body">
+                Experience the collection in the privacy of our London atelier. 
+                Whether you are seeking a bridal consultation or a bespoke commission, 
+                our specialists are here to guide you.
+            </p>
+        </div>
+    </section>
+
+    <section class="booking-section">
+        <div class="container">
+            <div class="contact-form-wrapper" style="max-width: 800px; margin: 0 auto;">
+                <form id="mainBookingForm">
+                    <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" placeholder="E.g. Oleh Datsyk" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="email@gmail.com" required>
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Type of Appointment</label>
+                            <select class="form-input" required>
+                                <option value="" disabled selected>Select a service...</option>
+                                <option value="bridal">Bridal & Engagement Consultation</option>
+                                <option value="bespoke">Bespoke Commission Discussion</option>
+                                <option value="viewing">Private Collection Viewing</option>
+                                <option value="repair">Heirloom Restoration & Care</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Time</label>
+                            <select class="form-input" required>
+                                <option value="morning">Morning (10:00 - 12:00)</option>
+                                <option value="afternoon">Afternoon (13:00 - 15:00)</option>
+                                <option value="late">Late Afternoon (15:00 - 17:00)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Additional Requests</label>
+                            <textarea class="form-textarea" placeholder="Please mention any specific pieces you wish to view..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="form-submit" style="width: 100%; margin-top: 20px;">
+                        Confirm Request
+                    </button>
+                    <p class="text-body" style="font-size: 0.8rem; text-align: center; margin-top: 15px; opacity: 0.7;">
+                        * Our team will contact you within 24 hours to finalize your appointment.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="bookingSuccess" class="container container--narrow" style="display:none; text-align:center; padding: 100px 0;">
+        <h2 class="heading-display">Merci.</h2>
+        <p class="text-body">Your request has been received. A MAISON Auréa Prestige specialist will reach out shortly to confirm your visit.</p>
+        <a href="index.html" class="btn-primary" style="margin-top: 30px;">Return to Home</a>
+    </div>
+
+<!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Contact -->
+                <div class="footer-brand">
+                    <p class="footer-logo">MAISON <span>Auréa Prestige</span></p>
+                    <p class="footer-tagline">
+                        Handcrafted gold jewelry of exceptional quality and timeless elegance. Family-owned atelier since 1849.
+                    </p>
+                    <div class="footer-contact-info">
+                        <p>1 Main Street, EC3V 3LL</p>
+                        <p>London, UK</p>
+                        <p><a href="tel:+447855512345">+447855512345</a></p>
+                        <p><a href="mailto:hello@maisonauréaprestige.com">hello@maisonauréaprestige.com</a></p>
+                    </div>
+                </div>
+                
+                <!-- Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Collections</h4>
+                    <ul class="footer-links">
+                        <li><a href="collections.html">All Collections</a></li>
+                        <li><a href="bridal.html">Bridal Collection</a></li>
+                        <li><a href="everyday-elegance.html">Everyday Elegance</a></li>
+                        <li><a href="statement-pieces.html">Statement Pieces</a></li>
+                        <li><a href="heritage-collection.html">Heritage Collection</a></li>
+                        <li><a href="men's-collection.html">Men's Collection</a></li>
+                        <li><a href="limited-editions.html">Limited Edition</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Company -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#story">Our Story</a></li>
+                        <li><a href="#craftsmanship">Craftsmanship</a></li>
+                        <li><a href="#contact">Visit Us</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </footer>
+    
+    <script src="scripts.js"></script>
+
+    <script>
+        document.getElementById('mainBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.querySelector('.collections-page-hero').style.display = 'none';
+            document.getElementById('bookingSuccess').style.display = 'block';
+            window.scrollTo(0,0);
+        });
+    </script>
+
+</body>
+</html>

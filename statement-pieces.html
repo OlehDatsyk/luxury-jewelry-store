@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Statement Pieces - MAISON Auréa Prestige</title>
+        <link rel="icon" type="image/png" href="images/logo.png">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+        
+        <link rel="stylesheet" href="style.css">
+    
+    </head>
+    
+    <body>
+        
+        <header class="site-header scrolled" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="MAISON Auréa Prestige">
+                </a>
+
+                <a href="index.html" class="logo">MAISON <span>Auréa Prestige</span></a>
+
+                <nav class="nav-main">
+                    <a href="index.html#collections">Collections</a>
+                    <a href="index.html#story">Our Story</a>
+                    <a href="index.html#craftsmanship">Craftsmanship</a>
+                    <a href="index.html#contact">Visit Us</a>
+                    <a href="booking.html" class="nav-cta">Book Appointment</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html#collections">Collections</a></li>
+            <li><a href="index.html#story">Our Story</a></li>
+            <li><a href="index.html#craftsmanship">Craftsmanship</a></li>
+            <li><a href="index.html#contact">Visit Us</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+            <a href="booking.html" class="btn-primary">Book Appointment</a>
+        </div>
+    </nav>
+
+<section class="collections-page-hero">
+    
+    <div class="container container--narrow">
+        <p class="text-label">MAISON Auréa Prestige</p>
+        <h1 class="heading-display">
+            Statement Pieces
+        </h1>
+        
+        <p class="text-body">
+            Bold sculptural designs crafted to capture attention and celebrate individuality. 
+            Each piece is a wearable work of art, designed for those who lead with style.
+        </p>
+    </div>
+
+</section>
+
+<div class="container">
+    <div class="collection-controls">
+        
+        <div class="collection-search">
+            <span class="sort-label">Search</span>
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="sort-select input-search" placeholder="Search collection..." autocomplete="off">
+                <button id="searchButton" class="search-trigger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <div id="searchSuggestions" class="search-suggestions"></div>
+            </div>
+        </div>
+
+        <div class="controls-right-group">
+            <div class="collection-sort">
+                <span class="sort-label">Sort</span>
+                <select id="sortSelect" class="sort-select">
+                    <option value="default">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name-asc">Name: A-Z</option>
+                    <option value="name-desc">Name: Z-A</option>
+                </select>
+            </div>
+
+            <div class="collection-show">
+                <span class="sort-label">Show</span>
+                <select id="showSelect" class="sort-select">
+                    <option value="6">6</option>
+                    <option value="12">12</option>
+                    <option value="18">18</option>
+                    <option value="all" selected>All</option>
+                </select>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<!-- Products -->
+
+<section class="bridal-products">
+    <div class="container">
+        <div class="bridal-grid">
+            <!-- Item 1 -->
+            <div class="bridal-item" data-name="Solaris Flare Ring" data-price="1950">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-01.png" alt="Solaris Flare Ring">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Solaris Flare Ring</h3>
+                    <p class="bridal-text">
+                        An explosive, radiating design mimicking a sunburst in 22k gold.
+                    </p>
+                    <p class="bridal-price">From £2,800</p>
+                    <a href="product-detail.html?item=solaris-flare-ring" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="bridal-item" data-name="Molten Lava Cuff" data-price="5200">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-02.png" alt="Molten Lava Cuff">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Molten Lava Cuff</h3>
+                    <p class="bridal-text">
+                        A wide, fluid bracelet that looks like liquid gold frozen in time.
+                    </p>
+                    <p class="bridal-price">From £5,200</p>
+                    <a href="product-detail.html?item=molten-lava-cuff" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 3 -->
+            <div class="bridal-item" data-name="The Orbit Hoops" data-price="1900">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-03.png" alt="The Orbit Hoops">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">The Orbit Hoops</h3>
+                    <p class="bridal-text">
+                        Giant, multi-layered concentric circles that dance with movement.
+                    </p>
+                    <p class="bridal-price">From £1,900</p>
+                    <a href="product-detail.html?item=the-orbit-hoops" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 4 -->
+            <div class="bridal-item" data-name="Cascade Petal Necklace" data-price="8400">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-04.png" alt="Cascade Petal Necklace">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Cascade Petal Necklace</h3>
+                    <p class="bridal-text">
+                        Overlapping gold scales that drape like a metallic fabric.
+                    </p>
+                    <p class="bridal-price">From £8,400</p>
+                    <a href="product-detail.html?item=cascade-petal-necklace" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 5 -->
+            <div class="bridal-item" data-name="Abstract Fractal Ring" data-price="2150">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-05.png" alt="Abstract Fractal Ring">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Abstract Fractal Ring</h3>
+                    <p class="bridal-text">
+                        A geometric maze of sharp angles and hidden reflections.
+                    </p>
+                    <p class="bridal-price">From £2,150</p>
+                    <a href="product-detail.html?item=abstract-fractal-ring" class="btn-primary">Inquire</a>
+
+                </div>
+            </div>
+            
+            <!-- Item 6 -->
+            <div class="bridal-item" data-name="Serpent’s Embrace" data-price="2600">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-06.png" alt="Serpent’s Embrace">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Serpent’s Embrace</h3>
+                    <p class="bridal-text">
+                        A sculptural snake ring that coils three times around the finger.
+                    </p>
+                    <p class="bridal-price">From £2,600</p>
+                    <a href="product-detail.html?item=serpents-embrace" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 7 -->
+            <div class="bridal-item" data-name="The Nebula Pendant" data-price="3100">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-07.png" alt="The Nebula Pendant">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">The Nebula Pendant</h3>
+                    <p class="bridal-text">
+                        A massive, hollow-form sphere with intricate hand-carved cutouts.
+                    </p>
+                    <p class="bridal-price">From £3,100</p>
+                    <a href="product-detail.html?item=the-nebula-pendant" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 8 -->
+            <div class="bridal-item" data-name="Titan’s Link Bracelet" data-price="4300">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-08.png" alt="Titan’s Link Bracelet">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Titan’s Link Bracelet</h3>
+                    <p class="bridal-text">
+                        Oversized, chunky links with a distressed, ancient-earth finish.
+                    </p>
+                    <p class="bridal-price">From £4,300</p>
+                    <a href="product-detail.html?item=titan-s-link-bracelet" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 9 -->
+            <div class="bridal-item" data-name="The Origami Band" data-price="1700">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-09.png" alt="The Origami Band">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">The Origami Band</h3>
+                    <p class="bridal-text">
+                        Gold folded into sharp, paper-like creases using Japanese techniques.
+                    </p>
+                    <p class="bridal-price">From £1,700</p>
+                    <a href="product-detail.html?item=the-origami-band" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 10 -->
+            <div class="bridal-item" data-name="Leaf Ear Climbers" data-price="1450">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-10.png" alt="Leaf Ear Climbers">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Leaf Ear Climbers</h3>
+                    <p class="bridal-text">
+                        Sculptural vines that follow the natural curve of the earlobe.
+                    </p>
+                    <p class="bridal-price">From £1,450</p>
+                    <a href="product-detail.html?item=leaf-ear-climbers" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 11 -->
+            <div class="bridal-item" data-name="Meteorite Signet" data-price="2400">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-11.png" alt="Meteorite Signet">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Meteorite Signet</h3>
+                    <p class="bridal-text">
+                        A cratered surface created by splashing molten gold onto cold steel.
+                    </p>
+                    <p class="bridal-price">From £2,400</p>
+                    <a href="product-detail.html?item=meteorite-signet" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 12 -->
+            <div class="bridal-item" data-name="Eclipse Torque" data-price="7800">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-12.png" alt="Eclipse Torque">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Eclipse Torque</h3>
+                    <p class="bridal-text">
+                        A rigid neckpiece featuring two large gold spheres that meet at the centre.
+                    </p>
+                    <p class="bridal-price">From £7,800</p>
+                    <a href="product-detail.html?item=eclipse-torque" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 13 -->
+            <div class="bridal-item" data-name="The Hive Ring" data-price="2200">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-13.png" alt="The Hive Ring">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">The Hive Ring</h3>
+                    <p class="bridal-text">
+                        A complex honeycomb structure with a high-polished mirror interior.
+                    </p>
+                    <p class="bridal-price">From £2,200</p>
+                    <a href="product-detail.html?item=the-hive-ring" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 14 -->
+            <div class="bridal-item" data-name="Aeolian Drop Earrings" data-price="1100">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-14.png" alt="Aeolian Drop Earrings">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Aeolian Drop Earrings</h3>
+                    <p class="bridal-text">
+                        Long, thin gold needles that sway like wind-chimes.
+                    </p>
+                    <p class="bridal-price">From £1,100</p>
+                    <a href="product-detail.html?item=aeolian-drop-earrings" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 15 -->
+            <div class="bridal-item" data-name="The Guardian Cuff" data-price="5900">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-15.png" alt="The Guardian Cuff">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">The Guardian Cuff</h3>
+                    <p class="bridal-text">
+                        An architectural piece inspired by brutalist cathedral gates.
+                    </p>
+                    <p class="bridal-price">From £5,900</p>
+                    <a href="product-detail.html?item=the-guardian-cuff" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 16 -->
+            <div class="bridal-item" data-name="Tidal Wave Ring" data-price="3200">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-16.png" alt="Tidal Wave Ring">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Tidal Wave Ring</h3>
+                    <p class="bridal-text">
+                        A massive wrap-around ring with foaming textures in white and yellow gold.
+                    </p>
+                    <p class="bridal-price">From £3,200</p>
+                    <a href="product-detail.html?item=tidal-wave-ring" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 17 -->
+            <div class="bridal-item" data-name="Constellation Brooch" data-price="1300">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-17.png" alt="Constellation Brooch">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">Constellation Brooch</h3>
+                    <p class="bridal-text">
+                        22k gold pins connected by invisible wires to look like stars on fabric.
+                    </p>
+                    <p class="bridal-price">From £1,300</p>
+                    <a href="product-detail.html?item=constellation-brooch" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+            
+            <!-- Item 18 -->
+            <div class="bridal-item" data-name="The Zenith Collar" data-price="9500">
+                <div class="bridal-image">
+                    <img src="images/statement-ring-18.png" alt="The Zenith Collar">
+                </div>
+                <div class="bridal-info">
+                    <h3 class="bridal-title">The Zenith Collar</h3>
+                    <p class="bridal-text">
+                        A sharp, V-shaped collar that sits perfectly on the collarbone.
+                    </p>
+                    <p class="bridal-price">From £9,500</p>
+                    <a href="product-detail.html?item=the-zenith-collar" class="btn-primary">Inquire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Column 1: Brand & Contact -->
+                <div class="footer-brand">
+                    <p class="footer-logo">MAISON <span>Auréa Prestige</span></p>
+                    <p class="footer-tagline">
+                        Handcrafted gold jewelry of exceptional quality and timeless elegance. Family-owned atelier since 1849.
+                    </p>
+                    <div class="footer-contact-info">
+                        <p>1 Main Street, EC3V 3LL</p>
+                        <p>London, UK</p>
+                        <p><a href="tel:+447855512345">+447855512345</a></p>
+                        <p><a href="mailto:hello@maisonauréaprestige.com">hello@maisonauréaprestige.com</a></p>
+                    </div>
+                </div>
+                
+                <!-- Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Collections</h4>
+                    <ul class="footer-links">
+                        <li><a href="collections.html">All Collections</a></li>
+                        <li><a href="bridal.html">Bridal Collection</a></li>
+                        <li><a href="everyday-elegance.html">Everyday Elegance</a></li>
+                        <li><a href="statement-pieces.html">Statement Pieces</a></li>
+                        <li><a href="heritage-collection.html">Heritage Collection</a></li>
+                        <li><a href="men's-collection.html">Men's Collection</a></li>
+                        <li><a href="limited-editions.html">Limited Edition</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Company -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#story">Our Story</a></li>
+                        <li><a href="#craftsmanship">Craftsmanship</a></li>
+                        <li><a href="#contact">Visit Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<!-- CTA -->
+<section class="collections-cta">
+    <div class="container container--narrow">
+        <h2 class="heading-display">
+            Create Your Perfect Wedding Piece
+        </h2>
+        <p class="text-body">
+            Work with our designers to commission a custom bridal piece
+            crafted especially for your special day.
+        </p>
+        <a href="index.html#contact" class="btn-primary">
+            Book a Consultation
+        </a>
+    </div>
+</section>
+
+<script src="scripts.js"></script>
+
+</body>
+</html>
